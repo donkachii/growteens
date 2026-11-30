@@ -22,6 +22,12 @@ export const NODE_ENV = process.env.NODE_ENV as "development" | "production" | "
 export const CANVAS_API_KEY = process.env.CANVAS_API_KEY;
 export const EMAIL_FROM = process.env.EMAIL_FROM ?? process.env.EMAIL_USERNAME;
 export const BREVO_API_KEY = process.env.BREVO_API_KEY;
+// When EMAIL_HOST is set, mail goes over SMTP (e.g. Mailpit locally) instead of Brevo
+export const EMAIL_HOST = process.env.EMAIL_HOST;
+export const EMAIL_PORT = Number(process.env.EMAIL_PORT ?? 587);
+export const EMAIL_SECURE = process.env.EMAIL_SECURE === "true";
+export const EMAIL_USERNAME = process.env.EMAIL_USERNAME;
+export const EMAIL_PASSWORD = process.env.EMAIL_PASSWORD;
 
 if (
   !DATABASE_URL ||
@@ -33,7 +39,7 @@ if (
   !NODE_ENV ||
   !CANVAS_API_KEY ||
   !EMAIL_FROM ||
-  !BREVO_API_KEY
+  (!EMAIL_HOST && !BREVO_API_KEY)
 ) {
   throw new Error("Missing environment variables");
 }
